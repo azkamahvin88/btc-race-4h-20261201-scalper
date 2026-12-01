@@ -157,7 +157,9 @@ class Bot:
                         stop is not None and c <= lot["price"] * (1 - stop)):
                     if value_of(lot["qty"], c) >= MIN_NOTIONAL:
                         orders.append(self._sell(lot["qty"], lot["id"]))
-                    break
+                        break
+                    # lot below min notional: no sell queued, keep scanning
+                    # the other lots instead of stopping at this one.
 
         if self.lots and self.lots[0]["kind"] == "core":
             core_lot = self.lots[0]
